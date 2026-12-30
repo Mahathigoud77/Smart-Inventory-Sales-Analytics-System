@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Dashboard | SmartStock{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2>Dashboard</h2><p class="text-muted mb-0">Inventory and sales overview</p></div><span class="badge bg-primary fs-6">Welcome, {{ session.get('username') }}</span></div>
+<div class="row g-3 mb-4">
+{% for label,value,color in [('Products',stats.products,'primary'),('Stock Units',stats.units,'success'),('Low Stock',stats.low,'warning'),('Sales',stats.sales_count,'info'),('Revenue','₹%.2f'|format(stats.revenue),'dark')] %}
+<div class="col-6 col-lg"><div class="card stat-card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">{{ label }}</div><div class="fs-3 fw-bold">{{ value }}</div></div></div></div>{% endfor %}
+</div>
+<div class="row g-4"><div class="col-lg-6"><div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Low-stock products</div><div class="card-body p-0"><table class="table mb-0"><thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Reorder at</th></tr></thead><tbody>{% for p in low_stock %}<tr><td>{{ p.name }}</td><td>{{ p.sku }}</td><td><span class="badge bg-warning text-dark">{{ p.quantity }}</span></td><td>{{ p.reorder_level }}</td></tr>{% else %}<tr><td colspan="4" class="text-center text-muted p-3">No low-stock products.</td></tr>{% endfor %}</tbody></table></div></div></div>
+<div class="col-lg-6"><div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Recent sales</div><div class="card-body p-0"><table class="table mb-0"><thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead><tbody>{% for s in recent %}<tr><td>{{ s.product_name }}</td><td>{{ s.quantity }}</td><td>₹{{ '%.2f'|format(s.total) }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted p-3">No sales recorded.</td></tr>{% endfor %}</tbody></table></div></div></div></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+body { background: #f5f7fb; color: #202938; }
+.navbar-brand { letter-spacing: .3px; }
+.card { border-radius: 12px; }
+.stat-card { min-height: 112px; }
+.table th { white-space: nowrap; font-size: .88rem; color: #526071; }
+.btn { border-radius: 8px; }

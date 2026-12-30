@@ -1,0 +1,6 @@
+Build verification
+==================
+Python syntax compilation: PASS
+Flask integration tests: NOT EXECUTED in the packaging environment because Flask is not installed and package installation was unavailable. Install requirements.txt and run the included test suite locally.
+
+All Python files compiled successfully.
